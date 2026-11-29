@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daybook</title>
+<title>Daybook – workouts, food, water, skin care & sleep</title>
 <meta name="description" content="Daybook is a private daily tracker for workouts, calories, protein, water, skin care and sleep. Made by Avishek Kait.">
 <meta name="author" content="Avishek Kait">
 <script>
@@ -26,15 +26,12 @@
 </script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F5FB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0E1A" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F1A20" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Daybook">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -316,11 +313,11 @@ nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max
 nav button{border-radius:20px;transition:background .2s,color .2s}
 nav button[aria-current="page"]{background:color-mix(in srgb,var(--c) 14%,transparent)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-main.anim>*:not(.hero),main.anim>div>*:not(.hero){animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
-main.anim>*:nth-child(2),main.anim>div>*:nth-child(2){animation-delay:.04s}
-main.anim>*:nth-child(3),main.anim>div>*:nth-child(3){animation-delay:.08s}
-main.anim>*:nth-child(4),main.anim>div>*:nth-child(4){animation-delay:.12s}
-main.anim>*:nth-child(5),main.anim>div>*:nth-child(5){animation-delay:.16s}
+main>*,main>div>*{animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+main>*:nth-child(2),main>div>*:nth-child(2){animation-delay:.04s}
+main>*:nth-child(3),main>div>*:nth-child(3){animation-delay:.08s}
+main>*:nth-child(4),main>div>*:nth-child(4){animation-delay:.12s}
+main>*:nth-child(5),main>div>*:nth-child(5){animation-delay:.16s}
 .backup-row{display:flex;gap:8px;margin-top:12px}
 .backup-row .btn{flex:1}
 .credit{text-align:center;margin-top:26px;padding:18px 0 4px;border-top:1px dashed var(--line)}
@@ -372,18 +369,40 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
 .credit .ar{font-size:16px;font-weight:700;color:#6D5EF5;margin-left:2px;transition:transform .2s}
 .credit .byline:hover .ar{transform:translate(2px,-2px)}
 .credit .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
-.brand img{width:36px;height:36px}
-.brand h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.datenav button:disabled{opacity:.3;cursor:default;background:transparent}
-.btn.danger{color:var(--bad);border-color:var(--bad)}
-.btn:disabled{opacity:.5}
-@media (max-width:430px){header{gap:8px}.brand{gap:8px;min-width:0}.brand h1{font-size:20px}.datenav span{min-width:64px;font-size:13px}.datenav button{width:32px}.hdr-r{gap:6px}.iconbtn{width:40px;height:40px}}
+.plan .ptotal{display:flex;align-items:baseline;gap:8px;background:var(--grad);color:#fff;border-radius:20px;padding:14px 18px;margin-bottom:10px}
+.plan .ptotal b{font-family:var(--head);font-weight:800;font-size:34px;letter-spacing:-.03em}
+.plan .ptotal span{font-weight:600;font-size:14px;opacity:.9}
+.plan .pm{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan .pm .em{font-size:24px;line-height:1.2}
+.plan .pm .t{flex:1;min-width:0}
+.plan .pm em{display:block;font-style:normal;font-weight:700;font-size:15px}
+.plan .pm .t span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.plan .pm>b{font-family:var(--head);font-weight:800;font-size:14px;color:var(--good);background:var(--good-t);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.plan .ph{margin:18px 0 10px;font-family:var(--head);font-size:15px;font-weight:700}
+.plan .shop{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plan .shop div{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:9px 12px}
+.plan .shop span{grid-row:span 2;font-size:20px}
+.plan .shop b{font-size:13.5px;font-weight:700}
+.plan .shop small{font-size:12px;color:var(--muted)}
+.plan .popt{margin:14px 0 0;font-size:13.5px;color:var(--muted);background:var(--bg);border-radius:14px;padding:10px 12px;line-height:1.45}
+.plan .pm{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;cursor:pointer;border-radius:16px;padding:12px 8px;margin:0;transition:background .15s,transform .12s}
+.plan .pm:hover{background:var(--bg)}
+.plan .pm:active{transform:scale(.985)}
+.plan .pm.on{background:var(--good-t);border-bottom-color:transparent}
+.plan .pm .t>span{display:block}
+.plan .bd{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.plan .bd b{font-family:var(--head);font-weight:800;font-size:12.5px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.plan .bd .k{color:var(--fd);background:var(--fd-t)}
+.plan .bd .pr{color:var(--good);background:var(--good-t)}
+.plan .bd i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.plan .pm.on .bd i{color:var(--good)}
+.plan .planall{margin-bottom:4px}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="brand"><img src="icon.svg" alt="" width="36" height="36"><h1>Daybook</h1></div>
+    <div class="brand"><img src="icon-192.png" alt="" width="34" height="34"><h1>Daybook</h1></div>
     <div class="hdr-r">
       <div class="datenav" role="group" aria-label="Choose day">
         <button data-a="prev" aria-label="Previous day">‹</button>
@@ -401,9 +420,8 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
     <div><b id="vVisits">–</b><span>Total visits</span></div>
   </section>
   <main id="main"></main>
-  <noscript><div class="card">Daybook needs JavaScript to run. Please turn it on and reload.</div></noscript>
   <footer class="credit">
-    <p class="foot">Your entries are saved on this device only. Calorie numbers are estimates.</p>
+    <p class="foot">Saved on this device only. Calorie numbers are estimates.</p>
     <a class="byline" href="https://avishekkait.tech" target="_blank" rel="noopener" aria-label="Designed and built by Avishek Kait. Visit avishekkait.tech">
       <span class="av" aria-hidden="true">AK</span>
       <span class="bt"><small>Designed &amp; built by</small><b>Avishek Kait</b></span>
@@ -419,31 +437,7 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
 <script>
 (function(){
   var KEY='daybook.v1';
-  function fresh(){return {goal:2000,sleepGoal:8,weight:70,steps:{am:['Cleanser','Moisturizer','Sunscreen'],pm:['Cleanser','Serum','Moisturizer']},days:{}};}
-  /* make any stored or imported data safe to use */
-  function clean(p){
-    var o=fresh(),k;
-    if(p&&typeof p==='object'&&!Array.isArray(p)){for(k in p){if(Object.prototype.hasOwnProperty.call(p,k))o[k]=p[k];}}
-    if(!(o.goal>=500))o.goal=2000;
-    if(!(o.sleepGoal>=4&&o.sleepGoal<=12))o.sleepGoal=8;
-    if(!(o.weight>=30&&o.weight<=250))o.weight=70;
-    if(!o.steps||typeof o.steps!=='object')o.steps=fresh().steps;
-    ['am','pm'].forEach(function(r){if(!Array.isArray(o.steps[r]))o.steps[r]=[];});
-    if(!o.days||typeof o.days!=='object'||Array.isArray(o.days))o.days={};
-    Object.keys(o.days).forEach(function(d){
-      var x=o.days[d];
-      if(!x||typeof x!=='object'){delete o.days[d];return;}
-      if(!Array.isArray(x.workouts))x.workouts=[];
-      if(!Array.isArray(x.meals))x.meals=[];
-      if(!x.skin||typeof x.skin!=='object')x.skin={am:[],pm:[],note:'',rating:0};
-      if(!Array.isArray(x.skin.am))x.skin.am=[];
-      if(!Array.isArray(x.skin.pm))x.skin.pm=[];
-      if(x.water&&!Array.isArray(x.water))x.water=[];
-      if(x.sleep&&!(x.sleep.hours>=0))x.sleep=null;
-    });
-    return o;
-  }
-  var db=clean(null);
+  var db={goal:2000,sleepGoal:8,weight:70,steps:{am:['Cleanser','Moisturizer','Sunscreen'],pm:['Cleanser','Serum','Moisturizer']},days:{}};
 
   /* ---------- exercise library ----------
      t:'r' = counted in reps, v = kcal per rep for a 70 kg person
@@ -563,7 +557,7 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
   function iso(d){var z=d.getTimezoneOffset();return new Date(d-z*60000).toISOString().slice(0,10);}
   var todayISO=iso(new Date()), cur=todayISO;
   function shift(d,n){return iso(new Date(new Date(d+'T12:00').getTime()+n*864e5));}
-  function load(){try{var r=localStorage.getItem(KEY);if(r)db=clean(JSON.parse(r));}catch(e){}}
+  function load(){try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&typeof p==='object'){db=Object.assign(db,p);}}}catch(e){}}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}}
   function day(d){
     if(!db.days[d]) db.days[d]={workouts:[],meals:[],skin:{am:[],pm:[],note:'',rating:0},sleep:null};
@@ -721,6 +715,30 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
       '<div class="qrow"><button class="sb" data-a="qm" aria-label="Fewer servings">−</button><span class="q">'+fmtQ(qty)+'</span><button class="sb" data-a="qp" aria-label="More servings">+</button><div class="tot">total<b>'+num(f[3]*qty)+' kcal</b>'+Math.round(f[5]*qty)+' g protein · '+amt(f,qty)+'</div></div>'+
       '<button class="btn full" data-a="addF">Add to '+fMeal.toLowerCase()+'</button>';
   }
+  var PLAN=[
+    ['Breakfast','Breakfast','🍳','Eggs, rutis & salad','4 eggs (~200 g), 2 rutis (~80 g), tomato + cucumber (~100 g)',560,33],
+    ['Mid-morning','Snack','🥗','Chola boot salad','Boiled chola boot (150 g), onion (30 g), tomato (50 g), green chili, lemon, 1 tbsp soaked chia (12 g)',330,16],
+    ['Lunch','Lunch','🍛','Rice, dal, veg & egg','Cooked rice (~280 g), cooked dal (~250 g), vegetable (~150 g), 1 boiled egg (~50 g)',820,35],
+    ['Afternoon','Snack','🥜','Peanuts, chola & chia water','Boiled peanuts, shelled (100 g) + boiled chola (75 g) + chia lemon water (1 tbsp chia, 12 g)',500,22],
+    ['Dinner','Dinner','🍲','Soya curry, rutis & dal','Soya chunks (60 g dry) curry, 2 rutis (~80 g), cooked dal (~150 g)',690,45]];
+  function planOn(i){return day(cur).meals.some(function(m){return m.plan===i+1;});}
+  function planToggle(i,on){
+    var x=day(cur),has=planOn(i),m=PLAN[i];
+    if(on===undefined)on=!has;
+    if(on&&!has)x.meals.push({meal:m[1],name:m[3],e:m[2],kcal:m[5],p:m[6],amt:'Affordable meal plan',plan:i+1});
+    if(!on&&has)x.meals=x.meals.filter(function(it){return it.plan!==i+1;});
+  }
+  function mealPlan(){
+    var S=[['🥚','Eggs','5'],['🫘','Soya chunks','60 g dry'],['🍲','Dal','~120 g dry'],['🫛','Chola','~70 g dry'],['🥜','Peanuts','~100 g'],['🌱','Chia','24 g'],['🌾','Atta','~130 g'],['🍚','Rice','~100 g dry']];
+    var tk=0,tp=0,all=true;PLAN.forEach(function(m,i){tk+=m[5];tp+=m[6];if(!planOn(i))all=false;});
+    return '<div class="card plan"><h3>Affordable healthy meal</h3><p class="sub" style="margin:0 0 12px">Tap a meal to add its calories and protein to today\'s food. Tap again to remove it.</p>'+
+      '<div class="ptotal"><b>~'+tp+' g</b><span>protein · ~'+num(tk)+' kcal per day</span></div>'+
+      PLAN.map(function(m,i){var on=planOn(i);return '<button class="pm'+(on?' on':'')+'" data-a="plan" data-i="'+i+'" aria-pressed="'+on+'"><span class="em">'+m[2]+'</span><span class="t"><em>'+m[0]+'</em><span>'+m[4]+'</span></span><span class="bd"><b class="k">~'+m[5]+' kcal</b><b class="pr">~'+m[6]+' g</b><i>'+(on?'✓ Added':'+ Add')+'</i></span></button>';}).join('')+
+      '<button class="btn planall" data-a="planAll" style="width:100%;margin-top:12px">'+(all?'Remove whole day':'Add whole day to today')+'</button>'+
+      '<p class="popt">Calories are approximate estimates for the amounts shown. Protein values are the plan\'s own figures.</p>'+
+      '<h4 class="ph">Daily shopping (approx.)</h4><div class="shop">'+S.map(function(i){return '<div><span aria-hidden="true">'+i[0]+'</span><b>'+i[1]+'</b><small>'+i[2]+'</small></div>';}).join('')+'</div>'+
+      '<p class="popt"><b>Optional:</b> still hungry at night? Add 1 boiled egg (+6 g protein) to reach about 157 g.</p></div>';
+  }
   function vFood(){
     var x=day(cur),groups='';
     MEALS.forEach(function(m){
@@ -742,6 +760,7 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
     '<div class="flist" id="flist">'+foodRows()+'</div>'+
     '<details class="own"><summary>Can\'t find it? Add your own</summary><div class="row" style="margin-top:10px"><input id="cName" type="text" placeholder="Food name" aria-label="Food name" data-enter="addC"></div><div class="row"><input id="cKcal" type="number" inputmode="numeric" min="0" placeholder="kcal" aria-label="Calories" data-enter="addC"><input id="cProt" type="number" inputmode="numeric" min="0" placeholder="protein g (optional)" aria-label="Protein in grams" data-enter="addC"></div><button class="btn ghost full" data-a="addC">Add to '+fMeal.toLowerCase()+'</button></details></div>'+
     '<div class="card"><h3>Today\'s food</h3>'+groups+'</div>'+
+    mealPlan()+
     '<div class="card"><h3>Last 7 days (kcal eaten)</h3>'+week(kcal,db.goal,'goal')+'</div>'+
     '<div class="card"><h3>Protein, last 7 days (g)</h3>'+week(protein,pGoal(),'goal')+'</div>'+
     '<div class="card"><h3>Daily calorie goal</h3><div class="row"><input id="goal" type="number" inputmode="numeric" min="500" value="'+db.goal+'" aria-label="Daily calorie goal" data-enter="setGoal"><button class="btn ghost" data-a="setGoal">Save goal</button></div>'+calcBox()+'</div>'+
@@ -801,14 +820,12 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
   }
   function toast(m){var t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on');},2600);}
   function backupCard(){
-    return '<div class="card"><h3>Backup &amp; restore</h3><p class="sub" style="margin:0">Your entries are saved privately on your own device and are never uploaded. Download your last 30 days as a spreadsheet, or keep a full backup and import it on a new phone.</p>'+
+    return '<div class="card"><h3>Backup &amp; restore</h3><p class="sub" style="margin:0">Everything is saved privately on your own device, nothing is sent to a server. Download your last 30 days as a spreadsheet, or keep a full backup and import it on a new phone.</p>'+
       '<div class="backup-row"><button class="btn" data-a="csv">Download last 30 days</button></div>'+
-      '<div class="backup-row"><button class="btn ghost" data-a="exp">Full backup</button><button class="btn ghost" data-a="imp">Import backup</button></div>'+
-      '<div class="backup-row"><button class="btn ghost danger" data-a="wipe">Erase all data</button></div></div>';
+      '<div class="backup-row"><button class="btn ghost" data-a="exp">Full backup</button><button class="btn ghost" data-a="imp">Import backup</button></div></div>';
   }
   var deferred=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;render();});
-  window.addEventListener('appinstalled',function(){deferred=null;render();toast('Daybook installed');});
   function stat(e,v,l){return '<div class="stat"><span class="e">'+e+'</span><b>'+v+'</b><span>'+l+'</span></div>';}
   function insights(){
     var i,d,k=0,kn=0,w=0,s=0,sn=0,wk=0,g=0;
@@ -894,27 +911,26 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
   };
   var tabs=[['today','Today','var(--ink)'],['workout','Workout','var(--wk)'],['food','Food','var(--fd)'],['skin','Skin','var(--sk)'],['sleep','Sleep','var(--sl)'],['progress','Progress','var(--ink)']];
 
-  function render(anim){
+  function render(){
     var v={today:vToday,workout:vWorkout,food:vFood,skin:vSkin,sleep:vSleep,progress:vProgress}[tab]();
-    var mn=document.getElementById('main');mn.className=anim?'anim':'';mn.innerHTML=v;
+    document.getElementById('main').innerHTML=v;
     document.getElementById('nav').innerHTML=tabs.map(function(t){
       return '<button data-a="tab" data-v="'+t[0]+'" style="--c:'+t[2]+'"'+(tab===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[t[0]]+'</svg>'+t[1]+'</button>';
     }).join('');
     document.getElementById('datelabel').textContent=cur===todayISO?'Today':new Date(cur+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
-    var nx=document.querySelector('[data-a="next"]');if(nx)nx.disabled=cur>=todayISO;
     var sn=document.getElementById('skinNote');
-    if(sn) sn.addEventListener('input',function(){day(cur).skin.note=sn.value;save();});
+    if(sn) sn.addEventListener('change',function(){day(cur).skin.note=sn.value;save();});
   }
   function val(id){var e=document.getElementById(id);return e?e.value.trim():'';}
-  function go(t){tab=t;pendingQ=0;selFood=null;qty=1;render(true);window.scrollTo(0,0);}
+  function go(t){tab=t;pendingQ=0;selFood=null;qty=1;render();window.scrollTo(0,0);}
   function updEst(){var e=document.getElementById('est');if(e)e.textContent='≈ '+estimate(EXBY[selEx],wSets,wReps,wMin)+' kcal';}
   function updPanel(){var p=document.getElementById('fpanel');if(p)p.innerHTML=foodPanel();}
 
   /* ---------- actions ---------- */
   var A={
     tab:function(el){go(el.dataset.v);},
-    prev:function(){cur=shift(cur,-1);pendingQ=0;render(true);},
-    next:function(){if(cur<todayISO){cur=shift(cur,1);pendingQ=0;render(true);}},
+    prev:function(){cur=shift(cur,-1);pendingQ=0;render();},
+    next:function(){if(cur<todayISO){cur=shift(cur,1);pendingQ=0;render();}},
 
     exCat:function(el){exCat=el.dataset.v;render();},
     pick:function(el){selEx=el.dataset.id;render();},
@@ -976,7 +992,7 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
     undoWater:function(){var x=day(cur);if(x.water&&x.water.length){x.water.pop();save();render();}},
     setWG:function(){var g=parseInt(val('wg'),10);if(g>=500&&g<=8000){db.wGoal=g;save();render();}},
     setPG:function(){var g=parseInt(val('pg'),10);if(g>=20&&g<=400){db.pGoal=g;save();render();}},
-    openDay:function(el){cur=el.dataset.d;tab='today';pendingQ=0;render(true);window.scrollTo(0,0);},
+    openDay:function(el){cur=el.dataset.d;tab='today';pendingQ=0;render();window.scrollTo(0,0);},
     calc:function(){
       var sex=val('cSex'),age=parseFloat(val('cAge')),ht=parseFloat(val('cH')),act=parseFloat(val('cAct')),aim=parseInt(val('cAim'),10),kg=db.weight||70;
       var o=document.getElementById('calcOut');
@@ -991,7 +1007,6 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
     sq:function(el){pendingQ=+el.dataset.n;document.querySelectorAll('[data-a="sq"]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.n===pendingQ));});},
     saveSleep:function(){
       var bed=val('bed'),wake=val('wake'); if(!bed||!wake)return;
-      if(bed===wake){toast('Bed time and wake time are the same');return;}
       day(cur).sleep={bed:bed,wake:wake,hours:dur(bed,wake),quality:pendingQ};save();render();
     },
     delSleep:function(){day(cur).sleep=null;pendingQ=0;save();render();},
@@ -1008,6 +1023,8 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
       db.wlog=db.wlog||{};db.wlog[cur]=g;db.weight=g;save();render();toast('Weight saved');
     },
     install:function(){if(deferred){deferred.prompt();deferred=null;render();}},
+    plan:function(el){planToggle(+el.dataset.i);save();render();},
+    planAll:function(){var all=PLAN.every(function(m,i){return planOn(i);});PLAN.forEach(function(m,i){planToggle(i,!all);});save();render();toast(all?'Removed the plan':'Added the whole day');},
     theme:function(){if(window.dbToggleTheme)window.dbToggleTheme();},
     exp:function(){
       try{
@@ -1031,9 +1048,6 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
         setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
         toast('Last 30 days downloaded');
       }catch(e){toast('Could not create the file');}
-    },
-    wipe:function(){
-      if(confirm('Erase ALL Daybook data on this device? This cannot be undone. Tip: download a full backup first.')){db=clean(null);save();selFood=null;render();toast('All data erased');}
     },
     imp:function(){var f=document.getElementById('impFile');if(f)f.click();}
   };
@@ -1062,22 +1076,15 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
       try{
         var p=JSON.parse(r.result);
         if(!p||typeof p!=='object'||typeof p.days!=='object')throw new Error('bad');
-        if(confirm('Replace the data on this device with this backup?')){db=clean(p);save();render();toast('Backup restored');}
+        if(!confirm('Replace the data on this device with this backup?'))return;
+        db=Object.assign(db,p);save();render();toast('Backup restored');
       }catch(err){toast('That file is not a Daybook backup');}
       e.target.value='';
     };
     r.readAsText(f);
   });
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-  /* open straight to a tab, e.g. ?tab=food (used by app shortcuts) */
-  try{var qt=new URLSearchParams(location.search).get('tab');if(qt&&/^(today|workout|food|skin|sleep|progress)$/.test(qt))tab=qt;}catch(e){}
-  /* if the app stays open past midnight, roll over to the new day */
-  document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState!=='visible')return;
-    var t=iso(new Date());
-    if(t!==todayISO){var wasToday=cur===todayISO;todayISO=t;if(wasToday)cur=t;render();}
-  });
-  load();render(true);
+  load();render();
 })();
 </script>
 <script>
