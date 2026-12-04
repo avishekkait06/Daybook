@@ -1,4 +1,4 @@
-const CACHE = 'daybook-v3';
+const CACHE = 'daybook-v4';
 const FONTS = 'daybook-fonts-v1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
@@ -43,7 +43,7 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // everything else outside this site (e.g. the visitor counter) goes straight to the network
+  // everything else outside this site goes straight to the network
   if (url.origin !== location.origin) return;
 
   // page loads (including ?tab=food shortcuts) all use the one cached app page

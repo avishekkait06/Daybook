@@ -355,10 +355,6 @@ body::after{background:#06B6D4;bottom:-140px;right:-140px;animation-delay:-9s}
 nav{border-radius:30px;padding:8px}
 nav button[aria-current="page"]{background:var(--c);color:var(--bg)}
 nav button[aria-current="page"] svg{stroke:var(--bg)}
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
-.visit div{background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow)}
-.visit b{display:block;font-family:var(--head);font-weight:800;font-size:24px;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.visit span{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .credit .byline{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
 .credit .byline:hover{transform:translateY(-2px);border-color:#6D5EF5;box-shadow:0 10px 28px rgba(109,94,245,.28)}
 .credit .byline:active{transform:scale(.97)}
@@ -397,6 +393,20 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
 .plan .bd i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
 .plan .pm.on .bd i{color:var(--good)}
 .plan .planall{margin-bottom:4px}
+/* narrow phones: tighten the header so the title and date picker never overlap */
+@media (max-width:430px){
+  header{gap:8px}
+  .brand{gap:7px;min-width:0}
+  .brand img{width:30px;height:30px}
+  .brand h1{font-size:19px}
+  .hdr-r{gap:6px;flex-shrink:0}
+  .datenav button{width:30px}
+  .datenav span{min-width:64px;font-size:13px}
+}
+@media (max-width:339px){
+  .brand img{display:none}
+  .brand h1{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -415,10 +425,6 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
       </button>
     </div>
   </header>
-  <section class="visit" aria-label="Website visitors">
-    <div><b id="vUsers">–</b><span>Total users</span></div>
-    <div><b id="vVisits">–</b><span>Total visits</span></div>
-  </section>
   <main id="main"></main>
   <footer class="credit">
     <p class="foot">Saved on this device only. Calorie numbers are estimates.</p>
@@ -1085,22 +1091,6 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
   });
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
   load();render();
-})();
-</script>
-<script>
-/* visitor counter: free shared counter (counterapi.dev). Fails quietly if offline. */
-(function(){
-  var B='https://api.counterapi.dev/v1/daybook-avishekkait/',nu=false,nv=false;
-  try{nu=!localStorage.getItem('daybook.counted');nv=!sessionStorage.getItem('daybook.sv');}catch(e){}
-  function show(id,v){var e=document.getElementById(id);if(e&&v!=null&&v!==''){e.textContent=Number(v).toLocaleString();try{localStorage.setItem('daybook.c.'+id,v);}catch(x){}}}
-  ['vUsers','vVisits'].forEach(function(id){try{show(id,localStorage.getItem('daybook.c.'+id));}catch(e){}});
-  if(typeof fetch!=='function')return;
-  function hit(key,inc,id,done){
-    fetch(B+key+(inc?'/up':'/'),{cache:'no-store'}).then(function(r){return r.json();})
-      .then(function(j){if(j&&typeof j.count==='number'){show(id,j.count);if(inc&&done)done();}}).catch(function(){});
-  }
-  hit('users',nu,'vUsers',function(){try{localStorage.setItem('daybook.counted','1');}catch(e){}});
-  hit('visits',nv,'vVisits',function(){try{sessionStorage.setItem('daybook.sv','1');}catch(e){}});
 })();
 </script>
 <script>
