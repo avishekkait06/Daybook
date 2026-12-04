@@ -1,8 +1,6 @@
-<<<<<<< HEAD
+
  <p align="center">
-=======
 <p align="center">
->>>>>>> a960466 (add ss)
   <img src="icon-192.png" alt="Daybook Logo" width="120">
 </p>
 
