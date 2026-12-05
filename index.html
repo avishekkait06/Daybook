@@ -407,6 +407,45 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
   .brand img{display:none}
   .brand h1{font-size:17px}
 }
+
+/* ===== Responsive: tablet + desktop ===== */
+@media (min-width:600px) and (max-width:899px){
+  #app{max-width:720px}
+  nav{max-width:696px}
+  .exgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:900px){
+  :root{--appw:1240px;--side:200px}
+  #app{max-width:var(--appw);padding:0 24px 48px calc(var(--side) + 48px)}
+  /* header spans over the sidebar column */
+  header{margin-left:calc(-1 * (var(--side) + 24px));padding:22px 0 10px}
+  header h1,.brand h1{font-size:24px}
+  .datenav span{min-width:110px}
+  /* bottom bar becomes a left sidebar */
+  nav{position:fixed;top:92px;bottom:auto;right:auto;left:max(16px,calc(50% - var(--appw)/2 + 16px));width:var(--side);max-width:none;margin:0;grid-template-columns:1fr;gap:4px;padding:10px;border-radius:28px}
+  nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;padding:10px 14px;min-height:48px}
+  nav button:hover:not([aria-current="page"]){background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink)}
+  nav button svg{width:22px;height:22px;flex:none}
+  /* cards flow into columns (masonry style) */
+  main[data-tab="today"],
+  main:not([data-tab="today"])>div{column-count:2;column-gap:18px}
+  main[data-tab="today"]>*,
+  main:not([data-tab="today"])>div>*{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid}
+  main:not([data-tab="today"])>div>h2,
+  main:not([data-tab="today"])>div>.sub,
+  main:not([data-tab="today"])>div>.hero,
+  main[data-tab="today"]>.hero{column-span:all}
+  main[data-tab="today"]>.grid{column-span:all;grid-template-columns:repeat(4,1fr);margin-bottom:14px}
+  h2{font-size:32px}
+  .exgrid{grid-template-columns:repeat(3,1fr);max-height:340px}
+  .toast{bottom:32px}
+  .credit{margin-top:34px}
+}
+@media (min-width:1600px){
+  :root{--appw:1480px}
+  main[data-tab="today"],
+  main:not([data-tab="today"])>div{column-count:3}
+}
 </style>
 </head>
 <body>
@@ -919,7 +958,7 @@ nav button[aria-current="page"] svg{stroke:var(--bg)}
 
   function render(){
     var v={today:vToday,workout:vWorkout,food:vFood,skin:vSkin,sleep:vSleep,progress:vProgress}[tab]();
-    document.getElementById('main').innerHTML=v;
+    var mn=document.getElementById('main');mn.innerHTML=v;mn.setAttribute('data-tab',tab);
     document.getElementById('nav').innerHTML=tabs.map(function(t){
       return '<button data-a="tab" data-v="'+t[0]+'" style="--c:'+t[2]+'"'+(tab===t[0]?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[t[0]]+'</svg>'+t[1]+'</button>';
     }).join('');
